@@ -40,7 +40,7 @@ export function useLit(creature: GameCreature | null) {
   if (!context) throw new Error('No lit effects: render the app inside a LitContext')
   const { gear } = useAppState()
   const carried = carriedEffects(gear.carried ?? NOTHING_CARRIED)
-  const ids = creature !== null && context.lit.creature === creature.id ? context.lit.on : []
+  const ids = context.lit.creature === creature?.id ? context.lit.on : []
   const bloodMagic = (gear.carried ?? NOTHING_CARRIED).barrier
   return {
     carried,
